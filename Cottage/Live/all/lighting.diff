@@ -1,0 +1,11 @@
+--- /tmp/mgba-0.11.0/src/platform/3ds/geometry.h	2026-12-28 22:57:26.885523400 +0100
++++ /tmp/blend/geometry.h	2026-12-28 23:01:14.967883072 +0100
+@@ -35,7 +35,7 @@
+    int u=a.u+(b.u-a.u)*i+(c.u-a.u)*j,v=a.v+(b.v-a.v)*i+(c.v-a.v)*j;
+    rgb=color==-3?shopSample(u,v):color==-2?outsidePal[outside[v][u]]:houseTex(u,v);
+   }
+-  depths[y][x]=z;rgb=tint(rgb,light);fieldFB[256*y+x]=((rgb>>8)&0xf800)|((rgb>>5)&0x7e0)|((rgb>>3)&31);
++  depths[y][x]=z;rgb=tint(rgb,room?light:(light*235)>>8);fieldFB[256*y+x]=((rgb>>8)&0xf800)|((rgb>>5)&0x7e0)|((rgb>>3)&31);
+  }
+ }
+ static void quad(V a,V b,V c,V d,int color,int light,int u,int v,int w,int h){

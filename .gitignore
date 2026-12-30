@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.bin
+*.gba
+*.elf
+*.smdh
+*.3dsx
+*.ppm
+*.png
+*.zip

@@ -1,0 +1,4 @@
+set -e
+cmake --build build --target mgba.elf -j6
+smdhtool --create JourneyPlay "Journey via mGBA 0.11.0" "mGBA / Journey" res/mgba-48.png play.smdh
+3dsxtool build/3ds/mgba.elf JourneyPlay.3dsx --smdh=play.smdh

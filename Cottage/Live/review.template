@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Journey • Building review</title>
+<style>
+*{box-sizing:border-box}body{background:#101622;color:#f6f1e7;font:16px system-ui;margin:0 auto;padding:24px;max-width:1130px}b,small{color:#82e6be;letter-spacing:1px}h1{margin:.25em 0;letter-spacing:-1px}p{color:#bed0e3;max-width:850px;line-height:1.55}input,button,select{background:#233044;color:white;border:1px solid #495a71;border-radius:6px;padding:10px;font:inherit;max-width:100%}button{cursor:pointer}button:hover,button.on{background:#226950}nav{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:15px 0}article{background:#1b2637;padding:15px;margin-bottom:16px;border-radius:12px}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:0;min-width:0}figure div{background:#0d1220;display:grid;place-items:center;min-height:320px;overflow:auto}img{image-rendering:pixelated;max-width:100%;cursor:zoom-in}figcaption{font-size:14px;margin:10px 0;color:#c5d6e8}summary{cursor:pointer;padding:12px}dialog{background:#0d1220;color:white;border:0;max-width:98vw}dialog::backdrop{background:#080b13ed}dialog img{cursor:zoom-out;max-width:unset}a{color:#82e6be} @media(max-width:680px){section{grid-template-columns:1fr}body{padding:10px}figure div{min-height:150px}}
+</style>
+<small>JOURNEY &nbsp; / &nbsp; MODEL REVIEW &nbsp; 01</small>
+<h1>Houses & interiors</h1>
+<p>139 exterior placements · 143 interior layouts. Compare the ROM artwork with a desktop render. Reused houses have separate IDs. Roof and furniture studies are automatic drafts. Check doors, windows, stairs and edges closely. Tap an image to enlarge it.</p>
+<nav><select id="group"><option value="">All locations</option><option value="H">Exteriors</option><option value="I">Interiors</option><option value="mesh">Custom meshes</option></select><input id="query" placeholder="Find H001 or a town"><button id="flag">Flagged only</button><button id="copy">Export notes</button></nav>
+<nav><button id="prev">← Previous</button><span id="status"></span><button id="next">Next →</button></nav><main></main><dialog onclick="this.close()"></dialog>
+<script>
+const data=CARDS,el=id=>document.getElementById(id),main=document.querySelector('main'),dialog=document.querySelector('dialog')
+let start=0,only=false,notes={},count=0
+try{notes=JSON.parse(localStorage.journeyReview||'{}')}catch{}
+function save(){try{localStorage.journeyReview=JSON.stringify(notes)}catch{}}
+function draw(){
+let g=el('group').value,q=el('query').value.toLowerCase()
+let rows=data.filter(([id,n,t])=>(!g||id.startsWith(g)||t.includes(g)||n===g)&&(!only||notes[id]?.flag)&&[id,n,t].join(' ').toLowerCase().includes(q))
+count=rows.length;if(start>=count)start=0
+el('status').textContent=count?(start+1)+' – '+Math.min(start+8,count)+' of '+count:'No matches'
+el('next').disabled=start+8>=count;el('prev').disabled=!start
+main.innerHTML=''
+for(let [id,name,tag,ref,pic,addr,x,y,more] of rows.slice(start,start+8)){
+let a=document.createElement('article')
+a.innerHTML='<b>'+id+'</b> &nbsp; '+name+' · '+tag+'<section><figure><figcaption>Original • '+addr+' · '+x+', '+y+'</figcaption><div><img src="'+ref+'"></div></figure><figure><figcaption>Voxel preview • center view</figcaption><div><img width="480" src="'+pic+'"></div></figure></section>'+(more.length?'<details><summary>More camera positions ('+more.length+')</summary>'+more.map(p=>'<img width="360" src="'+p+'">').join(' ')+'</details>':'')+'<nav><button>Flag for revision</button><input style="flex:1" placeholder="Review notes"></nav>'
+main.append(a)
+let f=a.querySelector('button'),i=a.querySelector('input'),v=notes[id]??={flag:false,text:''}
+i.value=v.text;f.classList.toggle('on',v.flag)
+i.oninput=()=>{v.text=i.value;save()}
+f.onclick=()=>{v.flag=!v.flag;save();f.classList.toggle('on',v.flag);if(only)draw()}
+a.querySelector('img').onload=function(){this.width=this.naturalWidth*2}
+for(let im of a.querySelectorAll('img'))im.onclick=()=>{dialog.innerHTML='<p>'+id+' · '+name+' · Tap to close</p><img width="'+im.naturalWidth*3+'" src="'+im.src+'">';dialog.showModal()}
+}}
+for(let n of new Set(data.filter(r=>r[0][0]=='H').map(r=>r[1])))el('group').add(new Option(n,n))
+el('group').onchange=el('query').oninput=()=>{start=0;draw()}
+el('flag').onclick=()=>{only=!only;el('flag').classList.toggle('on',only);start=0;draw()}
+el('copy').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([Object.entries(notes).filter(([k,v])=>v.text||v.flag).map(([k,v])=>k+(v.flag?' [revise] ':' ')+v.text).join('\n')]));a.download='review.txt';a.click()}
+el('next').onclick=()=>{start+=8;draw()};el('prev').onclick=()=>{start-=8;draw()};draw()
+</script>

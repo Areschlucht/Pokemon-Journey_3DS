@@ -1,0 +1,36 @@
+walk.inputs
+Badge 1 at input 1236, level 12
+Badge 2 at input 3128, level 24
+Badge 3 at input 9019, level 65
+Badge 4 at input 9303, level 66
+Badge 5 at input 9828, level 66
+Badge 6 at input 10590, level 66
+Badge 7 at input 12846, level 68
+Badge 8 at input 24759, level 77
+38372 inputs, 41 losses, 333 rematches, 389 wins
+Champion team Venusaur Lv100
+Hall registered, Pallet return and save reload passed
+fire.inputs
+Badge 1 at input 3381, level 18
+Badge 2 at input 26608, level 32
+Badge 3 at input 30424, level 55
+Badge 4 at input 30696, level 56
+Badge 5 at input 59473, level 100
+Badge 6 at input 60232, level 100
+Badge 7 at input 61113, level 100
+Badge 8 at input 63236, level 100
+67521 inputs, 90 losses, 395 rematches, 617 wins
+Champion team Charizard Lv100
+Hall registered, Pallet return and save reload passed
+water.inputs
+Badge 1 at input 51613, level 17
+Badge 2 at input 53031, level 25
+Badge 3 at input 60246, level 65
+Badge 4 at input 60820, level 66
+Badge 5 at input 62555, level 66
+Badge 6 at input 63315, level 67
+Badge 7 at input 66884, level 68
+Badge 8 at input 82751, level 80
+127808 inputs, 80 losses, 317 rematches, 667 wins
+Champion team Blastoise Lv100
+Hall registered, Pallet return and save reload passed
